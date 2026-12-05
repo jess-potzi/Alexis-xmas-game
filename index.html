@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas at Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14234b;--night2:#2a4a9a;--snow:#f4f8ff;--red:#e63946;--pine:#2a9d6f;--gold:#ffc83d;--ink:#14234b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Baloo 2","Comic Sans MS","Trebuchet MS",sans-serif;font-weight:700;color:var(--ink);background:linear-gradient(var(--night),var(--night2));overflow-x:hidden;-webkit-user-select:none;user-select:none}
+#app{max-width:560px;margin:0 auto;padding:10px}
+#hud{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--snow);font-size:1.1rem;margin-bottom:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;border:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:6px}
+.bar{display:inline-block;width:64px;height:14px;background:rgba(255,255,255,.3);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.bar.hot i{background:var(--red)}
+#msg{background:var(--snow);border:3px solid var(--gold);border-radius:20px;padding:8px 14px;font-size:1.2rem;line-height:1.25;margin-bottom:8px;min-height:3.2em;display:flex;align-items:center}
+#map{position:relative;width:100%;aspect-ratio:3/4;max-height:66vh;border-radius:24px;overflow:hidden;background:#f1d3a0;border:5px solid #fff;touch-action:manipulation;cursor:pointer}
+.rm{position:absolute;border-radius:16px;font-size:.8rem;padding:4px 8px}
+.obj{position:absolute;transform:translate(-50%,-50%);font-size:clamp(30px,8.5vw,50px);line-height:1;z-index:2;cursor:pointer}
+.obj.big{font-size:clamp(70px,22vw,120px)}
+.pres{animation:pop .6s}
+.pres.gold{filter:drop-shadow(0 0 8px #ffc83d) drop-shadow(0 0 14px #fff);animation:pop .6s,glow 1s ease-in-out infinite alternate}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0)}70%{transform:translate(-50%,-50%) scale(1.3)}}
+@keyframes glow{to{filter:drop-shadow(0 0 14px #ffc83d) drop-shadow(0 0 4px #fff)}}
+.me{position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);font-size:clamp(44px,12vw,64px);line-height:1;z-index:5;pointer-events:none}
+.me.walk .face{animation:hop .3s infinite}
+.me.wiggle .face{animation:wig .25s infinite}
+.face{display:inline-block}
+.carry{position:absolute;left:50%;top:-45%;transform:translateX(-50%);font-size:.65em}
+@keyframes hop{50%{transform:translateY(-8px)}}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.15,1.3) rotate(4deg)}}
+.fire span{display:inline-block;animation:flick .4s infinite;transform-origin:50% 90%}
+.fire span:nth-child(2n){animation-duration:.55s}
+@keyframes tj{50%{transform:translate(-50%,-95%) rotate(12deg)}}
+.tj{animation:tj .5s 2}
+.wob{animation:tw .6s ease-in-out infinite}
+@keyframes tw{50%{transform:translate(-50%,-85%) scale(1.15)}}
+@keyframes wig{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+#orn i{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);z-index:3;border:2px solid #fff}
+#night{position:absolute;inset:0;background:rgba(10,20,60,.88);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:20;text-align:center;font-size:1.7rem;overflow:hidden}
+#night.on{display:flex}
+#nsl{position:absolute;top:18%;font-size:3.2rem;white-space:nowrap;animation:fly 3.4s linear forwards}
+@keyframes fly{from{left:-40%}to{left:110%}}
+#modal{position:fixed;inset:0;background:rgba(10,20,60,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal.on{display:flex}
+.mc{background:var(--snow);border-radius:28px;padding:18px;max-width:420px;width:100%;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+h1{margin:0 0 4px;font-size:2rem;line-height:1.1;color:var(--red)}
+h2{margin:6px 0;font-size:1.4rem}
+p{margin:6px 0;font-size:1.1rem}
+.gb{font-size:6.5rem;line-height:1.1;background:none;border:0;cursor:pointer}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.toyb{font-size:6rem;line-height:1.1;animation:pop2 .5s}
+@keyframes pop2{0%{transform:scale(.2)}70%{transform:scale(1.2)}}
+.row{display:grid;gap:10px;margin-top:10px}
+button.big{min-height:60px;border:0;border-radius:22px;font:inherit;font-size:1.3rem;color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.22);padding:0 14px}
+button.big:active{transform:translateY(3px)}
+.keep{background:var(--pine)}.sell{background:var(--gold);color:var(--ink)!important}.swap{background:var(--red)}
+.heroes{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.heroes button{font-size:2.6rem;width:66px;height:66px;border-radius:50%;border:4px solid transparent;background:#e6edff;cursor:pointer}
+.heroes button.on{border-color:var(--red);background:#fff}
+input{font:inherit;font-size:1.25rem;padding:6px 12px;border-radius:16px;border:3px solid var(--gold);width:100%;margin:4px 0 10px;text-align:center}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud"></div>
+  <div id="msg"></div>
+  <div id="map"></div>
+</div>
+<div id="modal"><div class="mc" id="mc"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const TOYS=[["🧸","teddy bear",5],["🚗","race car",4],["🪀","yo-yo",3],["🎨","paint set",4],["🦄","unicorn",8],["🤖","robot",7],["🚂","toy train",6],["🎹","piano",6],["🪁","kite",3],["🧩","puzzle",4],["🐶","puppy plush",7],["🚀","rocket",8]];
+const GOLD=[["👑","golden crown",14],["🌟","star lamp",14]];
+const HEROES=["🐻","🐰","🐧","🐱"];
+const COLS=["#e63946","#ffc83d","#4cc9f0","#b388eb","#ff8fab","#80ed99"];
+const ORN=[[47,42],[53,42],[44,48],[56,48],[48,53],[52,53]];
+const SPOTS=[[26,60],[40,78],[64,60],[58,84],[74,56],[30,87]];
+const TOTAL=5;
+let S=null,timer,tick,voice=false;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+const MAP=`<div class="rm" style="left:0;top:0;width:34%;height:30%;background:#cfe9ff">Bathroom</div>
+<div class="rm" style="left:34%;top:0;width:32%;height:30%;background:#9fd3ff"></div>
+<div class="rm" style="left:66%;top:0;width:34%;height:30%;background:#fff0b8">Kitchen</div>
+<div class="rm" style="left:0;top:68%;width:28%;height:32%;background:#ffd1e0">Toy corner</div>
+<div class="rm" style="left:72%;top:68%;width:28%;height:32%;background:#cdeccf">Pip’s shop</div>
+<div class="rm" style="left:20%;top:44%;width:60%;height:50%;background:#d8473f;border-radius:50%;opacity:.35"></div>
+<div class="obj" style="left:50%;top:10%">🪟</div>
+<div class="obj" style="left:8%;top:17%" onclick="act('toilet',event)">🚽</div>
+<div class="obj" style="left:19%;top:17%" onclick="act('shower',event)">🚿</div>
+<div class="obj" style="left:30%;top:17%" onclick="act('sink',event)">🚰</div>
+<div class="obj" style="left:71%;top:17%" onclick="act('cook',event)">🍳</div>
+<div class="obj" id="plate" style="left:88%;top:16%" onclick="act('plate',event)">🍪</div>
+<div class="obj big" style="left:50%;top:48%" onclick="act('tree',event)">🎄</div>
+<div id="orn"></div>
+<div class="obj" style="left:14%;top:82%" onclick="act('box',event)">🧺</div>
+<div class="obj" style="left:86%;top:74%">🏪</div>
+<div class="obj" style="left:86%;top:88%" onclick="act('pip',event)">🧝</div>
+<div id="extra"></div><div id="tys"></div><div id="pres"></div>
+<div class="me" id="me"><span class="carry" id="carry"></span><span class="face" id="face"></span></div>
+<div id="night"><div id="nsl">🦌🦌🛷🎅</div><div>Zzz… jingle jingle! 🔔</div></div>`;
+
+const MAP2=`<div id="fd">
+<div class="rm" style="left:0;top:0;width:34%;height:30%;background:#e8dcc8">Stairs</div>
+<div class="rm" style="left:34%;top:0;width:32%;height:30%;background:#9fd3ff"></div>
+<div class="rm" style="left:66%;top:0;width:34%;height:30%;background:#fff0b8">Kitchen</div>
+<div class="rm" style="left:0;top:68%;width:28%;height:32%;background:#ffd1e0">Toy corner</div>
+<div class="rm" style="left:72%;top:68%;width:28%;height:32%;background:#cdeccf">Pip’s shop</div>
+<div class="rm" style="left:20%;top:44%;width:60%;height:50%;background:#d8473f;border-radius:50%;opacity:.35"></div>
+<div class="obj" style="left:50%;top:10%">🪟</div>
+<div class="obj" style="left:16%;top:17%" onclick="act('up',event)">🪜</div>
+<div class="obj" style="left:71%;top:17%" onclick="act('cook',event)">🍳</div>
+<div class="obj" id="plate" style="left:88%;top:16%" onclick="act('plate',event)">🍪</div>
+<div class="obj big" style="left:50%;top:48%" onclick="act('tree',event)">🎄</div>
+<div id="orn"></div>
+<div class="obj" style="left:14%;top:82%" onclick="act('box',event)">🧺</div>
+<div class="obj" style="left:86%;top:74%">🏪</div>
+<div class="obj" style="left:86%;top:88%" onclick="act('pip',event)">🧝</div>
+<div id="extra"></div><div id="tys"></div><div id="pres"></div>
+</div>
+<div id="fu" style="display:none">
+<div class="rm" style="left:0;top:0;width:34%;height:30%;background:#cfe9ff">Bathroom</div>
+<div class="rm" style="left:34%;top:0;width:32%;height:30%;background:#9fd3ff"></div>
+<div class="rm" style="left:66%;top:0;width:34%;height:30%;background:#e8dcc8">Stairs</div>
+<div class="rm" style="left:6%;top:36%;width:88%;height:58%;background:#dcd0ff;border-radius:30px">Bedroom</div>
+<div class="obj" style="left:50%;top:10%">🪟</div>
+<div class="obj" style="left:8%;top:17%" onclick="act('toilet',event)">🚽</div>
+<div class="obj" style="left:19%;top:17%" onclick="act('shower',event)">🚿</div>
+<div class="obj" style="left:30%;top:17%" onclick="act('sink',event)">🚰</div>
+<div class="obj" style="left:86%;top:17%" onclick="act('down',event)">🪜</div>
+<div class="obj big" style="left:50%;top:66%" onclick="act('bed',event)">🛏️</div>
+</div>
+<div class="me" id="me"><span class="carry" id="carry"></span><span class="face" id="face"></span></div>
+<div id="night"><div id="nsl">🦌🦌🛷🎅</div><div>Zzz… jingle jingle! 🔔</div></div>`;
+function stairs(dir){
+  const m=$('#map'),me=$('#me');
+  m.style.transition='opacity .25s';m.style.opacity=.15;
+  setTimeout(()=>{
+    S.floor=dir==='up'?'u':'d';
+    $('#fd').style.display=S.floor==='d'?'':'none';$('#fu').style.display=S.floor==='u'?'':'none';
+    me.style.transition='none';me.style.left=(dir==='up'?86:16)+'%';me.style.top='28%';
+    m.style.opacity=1;
+    say(dir==='up'?'You’re upstairs! The bedroom and bathroom are here 🛏️':'Back downstairs! Kitchen, toys and the tree 🎄');
+  },280);
+}
+const STORIES=[['🦌','Rudolph','Rudolph finds his way home through the snow. The end!'],['⛄','The Snowman','The snowman learns to dance in the moonlight. The end!'],['🧝','Pip the Elf','Pip builds a toy train for all the children. The end!']];
+let B=null;
+function bdStart(){B={step:0,n:0};bdStep()}
+function bdStep(){
+  const b=B,s=b.step,hd=`<div style='letter-spacing:6px;font-size:1.2rem'>${'●'.repeat(s)}${'○'.repeat(4-s)}</div>`;
+  b.n=0;
+  if(s===0)modal(hd+hSt(`<span id='ft'></span>`)+`<h2>Brush your teeth! 🪥</h2><p id='mt'>Tap the toothbrush 5 times!</p><button class='gb' id='gb' style='font-size:4rem' onclick='bdTap()'>🪥</button>`);
+  else if(s===1)modal(hd+`<h2>Pick a bedtime story 📖</h2><p id='mt'>Which one tonight?</p><div class='row'>${STORIES.map((x,i)=>`<button class='big keep' onclick='bdStory(${i})'>${x[0]} ${x[1]}</button>`).join('')}</div>`);
+  else if(s===2)modal(hd+`<h2>Lights off! 💡</h2><p id='mt'>Tap the light!</p><button class='gb' id='gb' onclick='bdTap()'>💡</button>`);
+  else if(s===3)modal(hd+hSt(`<span id='ft'></span>`)+`<h2>Tuck in! 🛏️</h2><p id='mt'>Tap the bed 3 times!</p><button class='gb' id='gb' style='font-size:4rem' onclick='bdTap()'>🛏️</button>`);
+  else modal(`<div style='font-size:4rem'>🌙⭐</div><div style='font-size:5rem;line-height:1.1'>${S.hero}💤</div><h2>Goodnight, ${S.name}!</h2><div class='row'><button class='big keep' onclick='sleepNow()'>😴 Sleep</button></div>`);
+}
+function bdTap(){
+  const b=B,s=b.step,N=[5,0,1,3][s];
+  if(b.n>=N)return;
+  b.n++;pulse();
+  const ft=$('#ft'),mt=$('#mt');
+  if(s===0){ft.textContent='🫧'.repeat(b.n);mt.textContent=b.n<N?'Brush brush! '+b.n+'/'+N:'Sparkly clean teeth! 🦷✨'}
+  else if(s===2){$('#gb').textContent='🌙';mt.textContent='Lights off! 🌙'}
+  else{ft.textContent='💤'.repeat(b.n);mt.textContent=b.n<N?'Tuck tuck! '+b.n+'/'+N:'Snug as a bug! 😴'}
+  if(b.n>=N)setTimeout(()=>{b.step++;bdStep()},700);
+}
+function bdStory(i){
+  const x=STORIES[i];$('#mt').textContent=x[2];say(x[2]);
+  setTimeout(()=>{B.step++;bdStep()},2200);
+}
+function sleepNow(){
+  closeModal();
+  if(S.phase==='bed'){S.phase='night';night();return}
+  S.coins+=1;hud();say('Good morning! 🌞 You slept so well! +1 coin 🪙');
+}
+function say(t){$("#msg").textContent=t;if(voice&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}}
+function tv(){voice=!voice;hud()}
+function hud(){
+  $("#hud").innerHTML=`<span class="pill">${S.hero} ${S.name}</span><span class="pill">🪙 ${S.coins}</span><span class="pill">🎁 ${S.done}/${TOTAL}</span><span class="pill">🚽<span class="bar${S.need>=70?" hot":""}"><i style="width:${S.need}%"></i></span></span><button class="pill" onclick="tv()" aria-label="Read aloud">${voice?"🔊":"🔇"}</button>`;
+  const f=$("#face");if(f)f.textContent=S.hero;
+  const m=$("#me");if(m)m.classList.toggle("wiggle",S.need>=100);
+}
+function modal(h){S.lock=true;$("#mc").innerHTML=h;$("#modal").classList.add("on")}
+function closeModal(){S.lock=false;$("#modal").classList.remove("on")}
+
+function init(){
+  const o=S||{};clearInterval(tick);clearTimeout(timer);
+  S={name:o.name||"Alexis",hero:o.hero||"🐻",coins:0,need:15,toys:[],out:[],done:0,sold:0,orn:[],carry:null,phase:"cookies",pres:[],wash:false,warned:false,taps:0,lock:false,cur:null};
+  $("#map").innerHTML=MAP2;S.floor="d";drawToys();hud();titleScreen();
+  say("Tap where you want to walk!");
+}
+function titleScreen(){
+  modal(`<h1>Christmas at Home</h1><p>Pick your friend!</p><div class="heroes">${HEROES.map(h=>`<button class="${h===S.hero?"on":""}" onclick="pick('${h}')" aria-label="Choose ${h}">${h}</button>`).join("")}</div><input id="nm" value="${S.name}" maxlength="14" aria-label="Your name"><p>Tap to walk. Open presents. Go to the toilet when you need to!</p><div class="row"><button class="big swap" onclick="start()">Start 🎅</button></div>`);
+}
+function pick(h){S.name=$("#nm").value||S.name;S.hero=h;hud();titleScreen()}
+function start(){S.name=$("#nm").value.trim()||"Alexis";closeModal();hud();say(`Hi ${S.name}! Santa is coming tonight. Get his cookies from the kitchen 🍪`)}
+
+$("#map").addEventListener("click",e=>{
+  if(!S||S.lock||S.phase==="night")return;
+  const m=$("#map").getBoundingClientRect();
+  go(Math.min(95,Math.max(5,(e.clientX-m.left)/m.width*100)),Math.min(94,Math.max(26,(e.clientY-m.top)/m.height*100)));
+});
+function pos(){const m=$("#map").getBoundingClientRect(),r=$("#me").getBoundingClientRect();return[(r.left+r.width/2-m.left)/m.width*100,(r.top+r.height/2-m.top)/m.height*100]}
+function go(x,y,cb){
+  if(!S||S.phase==="night")return;
+  const me=$("#me"),[cx,cy]=pos(),t=Math.max(.25,Math.hypot(cx-x,(cy-y)*1.3)*.035);
+  $("#face").style.transform=x<cx?"scaleX(-1)":"";
+  me.style.transition=`left ${t}s linear,top ${t}s linear`;me.style.left=x+"%";me.style.top=y+"%";me.classList.add("walk");
+  clearTimeout(timer);timer=setTimeout(()=>{me.classList.remove("walk");cb&&cb()},t*1000);
+}
+function showCarry(){$("#carry").textContent=S.carry?(S.carry.e||S.carry.toy[0]):""}
+
+function act(n,e){
+  e.stopPropagation();if(S.lock||S.phase==="night")return;
+  if(n==="plate")go(86,24,()=>{
+    if(S.phase!=="cookies")return say("The cookies are ready for Santa!");
+    S.carry={e:"🍪"};showCarry();S.phase="cookies2";$("#plate").style.opacity=.3;say("Yummy! Now put the cookies by the Christmas tree 🎄");
+  });
+  if(n==="tree")go(50,64,()=>{
+    if(S.phase==="cookies2"){S.carry=null;showCarry();$("#extra").innerHTML=`<div class="obj" style="left:34%;top:68%">🍪🥛</div>`;S.phase="bed";say("Cookies are ready! Now go upstairs 🪜 and go to bed so Santa can come 🛏️");return}
+    if(S.coins>=3&&S.orn.length<6){S.coins-=3;S.orn.push(COLS[S.orn.length]);drawOrn();hud();say("A pretty ornament! ✨")}
+    else say(S.orn.length>=6?"Your tree is full of ornaments!":"Ornaments cost 3 coins. Sell a toy to Pip to get coins!");
+  });
+  if(n==="up")go(16,26,()=>stairs('up'));
+  if(n==="down")go(86,26,()=>stairs('down'));
+  if(n==="bed")go(50,78,()=>{if(S.phase==="cookies"||S.phase==="cookies2")say("Not bedtime yet! First put out Santa’s cookies 🍪");else bdStart()});
+  if(n==="cook")go(72,26,cookMenu);
+  if(n==="shower")go(20,26,showerStart);
+  if(n==="toilet")go(9,28,()=>tlStart(`<h2>🚪 Toilet time</h2><div class="toyb">🚽</div><div class="row"><button class="big keep" onclick="flush()">Flush! 💦</button></div>`));
+  if(n==="sink")go(30,24,()=>{if(S.wash){S.wash=false;S.coins++;hud();say("Squeaky clean hands! +1 coin 🪙")}else say("Your hands are clean!")});
+  if(n==="box")go(14,74,()=>{
+    if(S.carry&&S.carry.toy){const bk=S.carry.back;S.toys.push(S.carry.toy);S.carry=null;showCarry();if(!bk)S.done++;drawToys();hud();say(bk?"Put away! Good tidying! 🧺":"Hooray! Into the toy box it goes! 🧸");checkEnd()}
+    else if(1)toyBox();
+    else say("This is your toy box. Bring your toys here to keep them!");
+  });
+  if(n==="pip")go(80,84,()=>{
+    if(S.carry&&S.carry.back)return say("Put that toy back in the toy box 🧺 first!");
+    if(!(S.carry&&S.carry.toy))return say("Hi! I’m Pip. Bring me a toy and I will buy it or swap it!");
+    const t=S.carry.toy;
+    modal(`<div class="toyb">${t[0]}</div><h2>Pip says: what shall we do?</h2><div class="row"><button class="big sell" onclick="sell()">🪙 Sell for ${t[2]}</button>${S.carry.swapped?"":`<button class="big swap" onclick="swapMenu()">🔄 Swap</button>`}</div>`);
+  });
+}
+function flush(){S.need=0;S.warned=false;S.wash=true;closeModal();hud();say("Ahh, much better! Now wash your hands at the sink 🚰")}
+function sell(){const t=S.carry.toy;S.coins+=t[2];S.sold++;S.carry=null;showCarry();S.done++;closeModal();hud();say(`Pip gave you ${t[2]} coins! 🪙 Tap the tree to buy ornaments.`);checkEnd()}
+function swapMenu(){modal(`<h2>Pick a mystery box!</h2><div class="row" style="grid-template-columns:1fr 1fr"><button class="gb" onclick="swapPick()">❓</button><button class="gb" onclick="swapPick()">❓</button></div>`)}
+function swapPick(){
+  const p=TOYS.filter(t=>!S.toys.includes(t)&&t!==S.carry.toy),t=rnd(p.length?p:TOYS.filter(x=>x!==S.carry.toy));
+  S.carry={toy:t,swapped:true};showCarry();
+  modal(`<div class="toyb">${t[0]}</div><h2>A ${t[1]}!</h2><div class="row"><button class="big keep" onclick="closeModal();say('Take it to the toy box 🧺 or sell it to Pip 🧝')">Yay! 🎉</button></div>`);
+}
+
+const DISH=[["🍪","cookies"],["🍕","pizza"],["🍰","cake"],["🍜","noodles"]];
+const PLAY={"🧸":"Hug hug! 🤗","🚗":"Vroom vroom! 🏁","🪀":"Up and down! Wheee!","🎨":"Splash! A pretty picture! 🖼️","🦄":"Sparkle magic! ✨","🤖":"Beep boop! 🔊","🚂":"Choo choo! 🚂","🎹":"La la la! 🎶","🪁":"Whoosh! Up high! ☁️","🧩":"Click! It fits! 🧠","🐶":"Woof woof! 🐾","🚀":"3, 2, 1… blast off! 🔥","👑":"Hello, Your Majesty! 👑","🌟":"Twinkle twinkle! ⭐"};
+function pulse(){const g=$("#gb");g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake");return g}
+function cookMenuOld(){modal(`<h2>What shall we cook? 🍳</h2><div class="row" style="grid-template-columns:1fr 1fr">${DISH.map((d,i)=>`<button class="gb" style="font-size:4rem" onclick="cookStart(${i})" aria-label="Cook ${d[1]}">${d[0]}</button>`).join("")}</div><div class="row"><button class="big sell" onclick="closeModal()">Close</button></div>`)}
+function cookStart(i){S.dish=DISH[i];S.ck=0;modal(`<button class="gb" id="gb" onclick="cookTap()" aria-label="Stir">🥣</button><p id="mt">Tap the bowl to stir!</p>`)}
+function cookTap(){
+  S.ck++;const g=pulse();
+  if(S.ck<3){g.textContent=["🔥","✨"][S.ck-1];$("#mt").textContent=["Into the oven! Tap!","Nearly ready! Tap!"][S.ck-1];return}
+  modal(`<div class="toyb">${S.dish[0]}</div><h2>Yummy ${S.dish[1]}!</h2><div class="row"><button class="big keep" onclick="eat()">😋 Eat it</button><button class="big sell" onclick="closeModal();say('It smells so good!')">Put it on the table</button></div>`);
+}
+function eat(){S.need=Math.min(100,S.need+10);closeModal();hud();say("Yum yum! So tasty! 😋")}
+function showerStartOld(){S.sh=0;modal(`<button class="gb" id="gb" onclick="showerTap()" aria-label="Wash">🚿</button><p id="mt">Tap to wash with bubbles!</p>`)}
+function showerTap(){
+  S.sh++;const g=pulse();
+  if(S.sh<3){g.textContent=["🫧","🧼"][S.sh-1];$("#mt").textContent=["Bubbles! Tap again!","Scrub scrub! One more!"][S.sh-1];return}
+  let m="Squeaky clean! 🛁";if(!S.sh2){S.sh2=true;S.coins++;m+=" +1 coin 🪙"}
+  closeModal();hud();say(m);
+}
+function toyMenu(){modal(`<h2>Your toy box 🧺</h2><p>Pick a toy to play with!</p><div class="row" style="grid-template-columns:repeat(3,1fr)">${S.toys.map((t,i)=>`<button class="gb" style="font-size:3.2rem" onclick="playToy(${i})" aria-label="Play with ${t[1]}">${t[0]}</button>`).join("")}</div><div class="row"><button class="big sell" onclick="closeModal()">Close</button></div>`)}
+function playToy(i){const t=S.toys[i];S.pl=0;modal(`<button class="gb" id="gb" style="font-size:7rem" onclick="playTap(${i})">${t[0]}</button><p id="mt">Tap to play with the ${t[1]}!</p><div class="row"><button class="big keep" onclick="toyMenu()">Put it back 🧺</button></div>`)}
+function playTap(i){pulse();$("#mt").textContent=PLAY[S.toys[i][0]]||"Wheee!";if(++S.pl===5){S.coins++;hud();say("You played so nicely! +1 coin 🪙")}}
+const REC=[{n:'pizza',e:'🍕',need:['🍞','🍅','🧀'],bad:['🍌','🥕'],chop:'🍅',top:['🍄','🌽','🥦','🍍']},{n:'cake',e:'🍰',need:['🌾','🥚','🥛'],bad:['🍅','🧅'],chop:'🍓',top:['🍓','🍒','🍫','⭐']},{n:'noodles',e:'🍜',need:['🍝','🥕','🥚'],bad:['🍫','🧁'],chop:'🥕',top:['🌽','🍄','🥦','🧅']}];
+const FRIENDS=['🐻','🐰','🐧','🐱','🦊','🐼'];
+let K=null;
+function cookMenu(){
+  if(K)clearInterval(K.iv);
+  const r=rnd(REC),f=rnd(FRIENDS.filter(x=>x!==S.hero));
+  K={r,f,step:0,got:[],n:0,stars:2,top:[],iv:0,tray:[...r.need,...r.bad].sort(()=>Math.random()-.5)};
+  modal(`<div style='font-size:3.4rem'>${f}</div><h2>I’m hungry! Can I have ${r.n} ${r.e} please?</h2><div class='row'><button class='big keep' onclick='kStep()'>👩‍🍳 Let’s cook!</button><button class='big sell' onclick='closeModal()'>Not now</button></div>`);
+}
+function kStep(){
+  const k=K,r=k.r,s=k.step,hd=`<div style='font-size:1.8rem'>${k.f} ${r.e}</div><div style='letter-spacing:6px;font-size:1.2rem'>${'●'.repeat(s)}${'○'.repeat(5-s)}</div>`;
+  k.n=0;
+  if(s===0)modal(hd+`<h2>Pick the ingredients!</h2><div id='kw' style='font-size:2.4rem;min-height:3.2rem'></div><p id='mt'>Find ${r.need.length} things for ${r.n}!</p><div class='row' style='grid-template-columns:repeat(5,1fr)'>${k.tray.map(e=>`<button class='gb' style='font-size:2.4rem' data-e='${e}' onclick='kPick(this)'>${e}</button>`).join('')}</div>`);
+  else if(s===1){modal(hd+kChopHtml());kChopInit()}
+  else if(s===2){modal(hd+kStirHtml(r));kStirInit()}
+  else if(s===3){kFire(hd);return}
+  else if(s===99){
+    modal(hd+`<h2>Bake it! 🔥</h2><div style='font-size:4rem'>${r.e}</div><div style='position:relative;height:30px;border-radius:15px;background:#d9dfee;overflow:hidden;margin:8px 0'><div style='position:absolute;left:35%;width:30%;top:0;bottom:0;background:#2a9d6f'></div><div id='mk' style='position:absolute;top:0;bottom:0;width:10px;background:#e63946;left:0'></div></div><p>Tap when the red line is in the green!</p><div class='row'><button class='big swap' onclick='kBake()'>🔥 Take it out!</button></div>`);
+    k.p=0;k.d=1;k.iv=setInterval(()=>{const m=$('#mk');if(!m){clearInterval(k.iv);return}k.p+=k.d*2.2;if(k.p>=92||k.p<=0)k.d*=-1;m.style.left=k.p+'%'},30);
+  }
+  else if(s===4)modal(hd+`<h2>Decorate it! ✨</h2><p>${['','A bit crispy! ','Nice and golden! ','Perfect! '][k.stars]}</p><div style='font-size:3.4rem'>${r.e}</div><div id='kt' style='font-size:2rem;min-height:2.6rem'></div><div class='row' style='grid-template-columns:repeat(4,1fr)'>${r.top.map(e=>`<button class='gb' style='font-size:2.2rem' data-e='${e}' onclick='kTop(this)'>${e}</button>`).join('')}</div><div class='row'><button class='big keep' onclick='K.step++;kStep()'>✅ Ready to serve!</button></div>`);
+  else{
+    const c=k.stars+(k.top.length?1:0);S.coins+=c;hud();
+    modal(`<div style='font-size:3rem'>${k.f}</div><div class='toyb'>${r.e}</div><h2>Yummy! ${'⭐'.repeat(k.stars)}</h2><p>${k.f} says thank you! +${c} 🪙</p><div class='row'><button class='big keep' onclick='eat()'>😋 Eat a bite</button><button class='big swap' onclick='cookMenu()'>🍳 Next order</button><button class='big sell' onclick='closeModal()'>Close</button></div>`);
+  }
+}
+function kPick(b){
+  const k=K,e=b.dataset.e;
+  if(k.got.length>=k.r.need.length)return;
+  if(k.r.need.includes(e)&&!k.got.includes(e)){
+    k.got.push(e);b.disabled=true;b.style.opacity=.25;$('#kw').textContent=k.got.join(' ');
+    if(k.got.length===k.r.need.length){$('#mt').textContent='All ready!';setTimeout(()=>{k.step++;kStep()},500)}
+  }else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#mt').textContent='Hmm, not for '+k.r.n+'!'}
+}
+function kTap(){
+  const k=K,n=k.step===1?4:5;
+  if(k.n>=n)return;
+  k.n++;pulse();
+  $('#mt').textContent=k.n<n?(k.step===1?'Chop chop! ':'Stir stir! ')+k.n+'/'+n:'Great job!';
+  if(k.n>=n)setTimeout(()=>{k.step++;kStep()},400);
+}
+function kBake(){const k=K,p=k.p;clearInterval(k.iv);k.stars=p>=35&&p<=65?3:p>=22&&p<=78?2:1;k.step++;kStep()}
+function kTop(b){if(K.top.length<3){K.top.push(b.dataset.e);$('#kt').textContent=K.top.join(' ')}}
+let H=null;
+function showerStart(){H={step:0,n:0,stars:3,wear:'',spots:[]};hStep()}
+function hSt(top,over){return `<div style='position:relative;width:230px;height:210px;margin:0 auto'><div style='position:absolute;left:0;right:0;top:44px;text-align:center;font-size:7rem;line-height:1'>${S.hero}</div><div style='position:absolute;left:0;right:0;top:0;text-align:center;font-size:2.2rem;line-height:1'>${top}</div>${over||''}</div>`}
+function hStep(){
+  const h=H,s=h.step,hd=`<div style='letter-spacing:6px;font-size:1.2rem'>${'●'.repeat(s)}${'○'.repeat(6-s)}</div>`;
+  h.n=0;
+  if(s===0)modal(hd+hSt('','')+`<h2>Which tap is just right? 🚿</h2><p id='mt'>Not too cold, not too hot!</p><div class='row' style='grid-template-columns:repeat(3,1fr)'>${[['❄️','Cold','#3a9fd0'],['♨️','Hot','#e63946'],['💧','Warm','#2a9d6f']].sort(()=>Math.random()-.5).map(t=>`<button class='big' style='background:${t[2]};min-height:84px;padding:0' data-t='${t[1]}' onclick='hTemp(this)'>${t[0]}<br>${t[1]}</button>`).join('')}</div>`);
+  else if(s===1){
+    h.spots=[[8,30],[78,24],[4,64],[84,60],[22,86],[66,88]];
+    modal(hd+hSt('',h.spots.map((p,i)=>`<button data-i='${i}' onclick='hScrub(this)' aria-label='Scrub' style='position:absolute;left:${p[0]}%;top:${p[1]}%;font-size:2rem;background:none;border:0;cursor:pointer;padding:0'>🟤</button>`).join(''))+`<h2>Scrub the mud! 🧼</h2><p id='mt'>Tap every muddy spot!</p>`);
+  }
+  else if(s===2)modal(hd+hSt(`<span id='ft'></span>`)+`<h2>Shampoo time! 🧴</h2><p id='mt'>Tap the bottle to make foam!</p><button class='gb' id='gb' style='font-size:4rem' onclick='hTap()'>🧴</button>`);
+  else if(s===3)modal(hd+hSt(`<span id='ft'>🫧🫧🫧🫧</span>`)+`<h2>Rinse it off! 💦</h2><p id='mt'>Tap the shower!</p><button class='gb' id='gb' style='font-size:4rem' onclick='hTap()'>🚿</button>`);
+  else if(s===4)modal(hd+hSt(`<span id='ft'></span>`)+`<h2>Dry with the towel!</h2><p id='mt'>Tap to rub rub rub!</p><button class='gb' id='gb' style='font-size:4rem' onclick='hTap()'>🟦</button>`);
+  else if(s===5)modal(hd+hSt(`<span id='ft'></span>`)+`<h2>Get dressed! 🧦</h2><p>Pick something cozy!</p><div class='row' style='grid-template-columns:repeat(4,1fr)'>${['🎅','👑','🎀','🧣'].map(e=>`<button class='gb' style='font-size:2.4rem' data-e='${e}' onclick='hWear(this)'>${e}</button>`).join('')}</div><div class='row'><button class='big keep' onclick='H.step++;hStep()'>✅ All done!</button></div>`);
+  else{
+    const c=h.stars+1;S.coins+=c;hud();
+    modal(`<div style='font-size:3rem'>✨🛁✨</div><div style='font-size:5rem;line-height:1.1'>${h.wear}${S.hero}</div><h2>Squeaky clean! ${'⭐'.repeat(h.stars)}</h2><p>+${c} 🪙</p><div class='row'><button class='big keep' onclick='closeModal();say("So fresh and clean! 🛁")'>Yay! 🎉</button></div>`);
+  }
+}
+function hTemp(b){
+  const h=H,t=b.dataset.t;
+  if(t==='Warm'){b.disabled=true;$('#mt').textContent='Ahh, just right! 💧';setTimeout(()=>{h.step++;hStep()},700)}
+  else{h.stars=Math.max(1,h.stars-1);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#mt').textContent=t==='Cold'?'Brrr! Too cold!':'Ouch! Too hot!'}
+}
+function hScrub(b){
+  b.disabled=true;b.textContent='🫧';setTimeout(()=>b.remove(),300);
+  H.n++;$('#mt').textContent='Scrub scrub! '+H.n+'/6';
+  if(H.n>=6)setTimeout(()=>{H.step++;hStep()},500);
+}
+function hTap(){
+  const h=H,s=h.step,n=4;if(h.n>=n)return;h.n++;pulse();
+  $('#ft').textContent=s===2?'🫧'.repeat(h.n):s===3?'🫧'.repeat(n-h.n)+'💦':'✨'.repeat(h.n);
+  $('#mt').textContent=h.n<n?['','','Foam! ','Rinse it off! ','Rub rub! '][s]+h.n+'/'+n:'Great job!';
+  if(h.n>=n)setTimeout(()=>{h.step++;hStep()},500);
+}
+function hWear(b){H.wear=b.dataset.e;$('#ft').textContent=H.wear}
+let T=null;
+function tlStart(){T={step:0,n:0};tlStep()}
+function tlStep(){
+  const t=T,s=t.step,hd=`<div style='letter-spacing:6px;font-size:1.2rem'>${'●'.repeat(s)}${'○'.repeat(5-s)}</div>`;
+  t.n=0;
+  if(s===0)modal(hd+`<h2>Toilet time! 🚽</h2><p id='mt'>First, close the door. Tap it!</p><button class='gb' id='gb' onclick='tlTap()' aria-label='Close the door'>🚪</button>`);
+  else if(s===1)modal(hd+hSt(`<span id='ft'></span>`)+`<h2>Sit and relax 😌</h2><p id='mt'>Hum a song while you wait! 🎵</p><button class='gb' id='gb' style='font-size:4rem' onclick='tlTap()'>🎵</button>`);
+  else if(s===2)modal(hd+hSt(`<span id='ft'></span>`)+`<h2>Toilet paper 🧻</h2><p id='mt'>Pull a few squares. Tap the roll!</p><button class='gb' id='gb' style='font-size:4rem' onclick='tlTap()'>🧻</button>`);
+  else if(s===3)modal(hd+hSt(`<span id='ft'></span>`)+`<h2>Flush! 💦</h2><p id='mt'>Press the button to flush!</p><button class='gb' id='gb' style='font-size:4rem' onclick='tlTap()'>🚽</button>`);
+  else if(s===4)modal(hd+hSt(`<span id='ft'></span>`)+`<h2>Wash your hands! 🧼</h2><p id='mt'>Tap the sink 6 times!</p><button class='gb' id='gb' style='font-size:4rem' onclick='tlTap()'>🚰</button>`);
+  else{
+    S.need=0;S.warned=false;S.wash=false;S.coins+=2;hud();
+    modal(`<div style='font-size:3rem'>🚪🌟</div><div style='font-size:5rem;line-height:1.1'>${S.hero}👍</div><h2>You did it all by yourself!</h2><p>+2 🪙</p><div class='row'><button class='big keep' onclick='closeModal();say("Ahh, much better! 🌟")'>Yay! 🎉</button></div>`);
+  }
+}
+function tlTap(){
+  const t=T,s=t.step,N=[1,4,3,1,6][s];
+  if(t.n>=N)return;
+  t.n++;pulse();
+  const ft=$('#ft'),mt=$('#mt');
+  if(s===0){$('#gb').textContent='🔒';mt.textContent='Click! The door is locked 🔒'}
+  else if(s===1){ft.textContent='🎵'.repeat(t.n);mt.textContent=t.n<N?'La la la… '+t.n+'/'+N:'So relaxed 😌'}
+  else if(s===2){ft.textContent='🧻'.repeat(t.n);mt.textContent=t.n<N?'Just a few squares! '+t.n+'/'+N:'Wipe wipe! All done!'}
+  else if(s===3){ft.textContent='🌀💦';mt.textContent='Flush! Bye bye! 👋'}
+  else{ft.textContent=['🧼','🧼','🫧🫧','🫧🫧🫧','💦','✨'][t.n-1];mt.textContent=['Soap!','Rub rub!','Scrub scrub!','Lots of bubbles!','Rinse!','Dry! All clean!'][t.n-1]}
+  if(t.n>=N)setTimeout(()=>{t.step++;tlStep()},700);
+}
+function kChopHtml(){return `<h2>Chop chop! 🔪</h2><p id='mt'>Swipe down across it to cut! 0/4</p><div id='cb' style='position:relative;height:210px;border-radius:20px;background:#e8c98f;border:6px solid #b98a5d;margin:8px 0;touch-action:none;overflow:hidden;cursor:crosshair'><div id='cp' style='position:absolute;left:0;right:0;top:40px;text-align:center;white-space:nowrap;pointer-events:none'></div><div id='kn' style='position:absolute;font-size:3rem;display:none;pointer-events:none;z-index:3'>🔪</div></div>`}
+function chopDraw(c){
+  const e=K.r.chop;
+  $('#cp').innerHTML=[0,1,2,3,4].map(i=>`<span style='display:inline-block;width:1.4rem;height:7.4rem;overflow:hidden;margin-right:${i<c?16:0}px;vertical-align:top'><span style='display:block;font-size:7rem;line-height:7.4rem;margin-left:${-i*1.4}rem;width:7rem'>${e}</span></span>`).join('');
+}
+function kChopInit(){
+  const k=K,b=$('#cb');k.c=0;chopDraw(0);
+  let sx=0,sy=0,on=false;
+  const rel=e=>{const r=b.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  const kn=$('#kn');
+  b.onpointerdown=e=>{on=true;try{b.setPointerCapture(e.pointerId)}catch(x){}const p=rel(e);sx=p[0];sy=p[1];kn.style.display='block';kn.style.left=(sx-20)+'px';kn.style.top=(sy-30)+'px'};
+  b.onpointermove=e=>{if(!on)return;const p=rel(e);kn.style.left=(p[0]-20)+'px';kn.style.top=(p[1]-30)+'px'};
+  const up=e=>{
+    if(!on)return;on=false;kn.style.display='none';
+    const p=rel(e),x=p[0],y=p[1];
+    if(Math.abs(y-sy)>45&&Math.abs(x-sx)<70&&Math.abs(sx-b.clientWidth/2)<90&&k.c<4&&k.step===1){
+      k.c++;chopDraw(k.c);
+      const f=document.createElement('div');f.style.cssText='position:absolute;left:'+sx+'px;top:10px;height:190px;width:4px;background:#fff;border-radius:2px;pointer-events:none';b.appendChild(f);setTimeout(()=>f.remove(),250);
+      $('#mt').textContent=k.c<4?'Swipe down to cut! '+k.c+'/4':'Great chopping! 🎉';
+      if(k.c>=4)setTimeout(()=>{k.step++;kStep()},800);
+    }
+  };
+  b.onpointerup=up;b.onpointercancel=up;
+}
+function kStirHtml(r){return `<h2>Stir it up! 🥄</h2><p id='mt'>Move your finger round and round the bowl!</p><div id='sb' style='position:relative;width:250px;height:250px;margin:6px auto;touch-action:none;cursor:grab;border-radius:50%'><div style='position:absolute;inset:0;border-radius:50%;background:#e9d8c4;border:8px solid #b98a5d;pointer-events:none'></div><div id='sw' style='position:absolute;inset:40px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;text-align:center;line-height:1.1;pointer-events:none'>${r.need.join(' ')} 🌀</div><div id='sp' style='position:absolute;left:100px;top:-14px;font-size:3.4rem;pointer-events:none'>🥄</div></div><div style='height:14px;border-radius:8px;background:#d9dfee;overflow:hidden'><div id='sbar' style='height:100%;width:0;background:#2a9d6f'></div></div>`}
+function kStirInit(){
+  const k=K,b=$('#sb'),sp=$('#sp'),sw=$('#sw'),bar=$('#sbar');
+  k.net=0;k.best=0;k.ang=null;k.fin=false;let on=false;
+  b.onpointerdown=e=>{on=true;k.ang=null;try{b.setPointerCapture(e.pointerId)}catch(x){}};
+  b.onpointermove=e=>{
+    if(!on||k.fin)return;
+    const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy);
+    if(d<25)return;
+    const a=Math.atan2(dy,dx);
+    if(k.ang!==null){let da=a-k.ang;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;k.net+=da}
+    k.ang=a;
+    const rad=Math.min(d,95);
+    sp.style.left=(125+Math.cos(a)*rad-25)+'px';sp.style.top=(125+Math.sin(a)*rad-34)+'px';
+    sw.style.transform='rotate('+(k.net*180/Math.PI)+'deg)';
+    k.best=Math.max(k.best,Math.abs(k.net));
+    const pr=Math.min(1,k.best/(Math.PI*2*3));
+    bar.style.width=(pr*100)+'%';
+    $('#mt').textContent=pr<1?'Round and round! 🌀':'All mixed! Yum! 😋';
+    if(pr>=1){k.fin=true;setTimeout(()=>{k.step++;kStep()},800)}
+  };
+  const up=()=>{on=false;k.ang=null};
+  b.onpointerup=up;b.onpointercancel=up;
+}
+function kFire(hd){
+  const k=K,r=k.r;k.heat=0;k.d=0;k.over=false;
+  modal(hd+`<h2>Cook it on the fire! 🔥</h2><p id='mt'>Tap 🔥 Higher to light the stove!</p><div style='position:relative;height:200px;border-radius:20px;background:linear-gradient(#3a2f36,#1d1a24);overflow:hidden'><div id='sm' style='position:absolute;left:0;right:0;top:2px;text-align:center;font-size:2rem;height:40px'></div><div id='pn' style='position:absolute;left:50%;top:44px;width:170px;height:80px;margin-left:-85px;border-radius:0 0 85px 85px;background:#555;border-top:8px solid #888;display:flex;align-items:center;justify-content:center;font-size:3.4rem'><span id='pe'>${r.e}</span></div><div style='position:absolute;left:calc(50% + 80px);top:54px;width:60px;height:12px;background:#777;border-radius:6px'></div><div id='fl' class='fire' style='position:absolute;left:0;right:0;top:126px;text-align:center;line-height:1'></div></div><div style='position:relative;height:22px;border-radius:11px;margin:10px 0 4px;overflow:hidden;background:linear-gradient(90deg,#9ec5ff 60%,#2a9d6f 60%,#2a9d6f 85%,#f4a742 85%)'><div id='mk' style='position:absolute;top:0;bottom:0;width:8px;background:#e63946;left:0'></div></div><div style='display:flex;justify-content:space-between;font-size:.9rem'><span>Raw</span><span>Yummy!</span><span>Too hot</span></div><div class='row' style='grid-template-columns:1fr 1fr'><button class='big' style='background:#3a9fd0' onclick='kHeat(-1)'>❄️ Lower</button><button class='big swap' onclick='kHeat(1)'>🔥 Higher</button></div><div class='row'><button class='big keep' onclick='kOff()'>🍽️ Take it off!</button></div>`);
+  k.iv=setInterval(()=>{
+    const m=$('#mk');if(!m){clearInterval(k.iv);return}
+    k.d+=[0,.3,.7,1.4][k.heat];
+    const d=k.d;
+    m.style.left=Math.min(d,100)*.97+'%';
+    $('#pe').style.filter=d<45?'saturate(.45) brightness(1.3)':d<=85?'none':d<=100?'brightness(.75) sepia(.5)':'brightness(.3) grayscale(.5)';
+    $('#sm').textContent=d>100?'💨💨💨':(d>35&&k.heat?'💨':'');
+    if(k.heat>0)$('#mt').textContent=d<30?'Warming up… tsss':d<60?'Getting there…':d<=85?'Looks yummy! Take it off!':d<=100?'Careful, it’s getting too hot!':'Oh no, smoke! 😮';
+    if(d>=112&&!k.over){k.over=true;clearInterval(k.iv);k.stars=1;setTimeout(()=>{k.step++;kStep()},1000)}
+  },100);
+}
+function kHeat(dh){
+  const k=K;if(k.over)return;
+  k.heat=Math.max(0,Math.min(3,k.heat+dh));
+  const fl=$('#fl'),h=k.heat;
+  fl.style.fontSize=['0rem','2rem','2.8rem','3.6rem'][h];
+  fl.innerHTML=h?'<span>🔥</span>'.repeat([0,1,3,5][h]):'';
+  if(!h)$('#mt').textContent='The fire is off. Tap 🔥 Higher to cook!';
+}
+function kOff(){
+  const k=K,d=k.d;if(k.over)return;
+  if(d<30){$('#mt').textContent='Still raw! Cook it a bit more 🔥';return}
+  clearInterval(k.iv);k.over=true;
+  k.stars=d>=60&&d<=85?3:((d>=45&&d<60)||(d>85&&d<=100))?2:1;
+  k.step++;kStep();
+}
+function drawToys(){
+  const peek=S.toys.slice(0,4).map(t=>t[0]).join('');
+  $('#tys').innerHTML=(peek?`<div style='position:absolute;left:14%;top:72%;transform:translate(-50%,-50%);font-size:clamp(14px,4vw,22px);z-index:3;pointer-events:none;white-space:nowrap'>${peek}</div>`:'')+S.out.map((o,i)=>o.gone?'':`<div class='obj${S.tidy?" wob":""}' id='ot${i}' style='left:${o.x}%;top:${o.y}%;transition:left 1.1s ease,top 1.1s ease;z-index:3' onclick='toyAct(${i},event)'>${o.t[0]}</div>`).join('');
+}
+function toyBox(){
+  if(S.tidy){say('Tap the toys on the floor to send them to the box! 🧹');return}
+  const inside=S.toys.map((t,i)=>`<button class='gb' style='font-size:3rem' onclick='takeOut(${i})' aria-label='Take out ${t[1]}'>${t[0]}</button>`).join('');
+  modal(`<h2>Your toy box 🧺</h2>`+(S.toys.length?`<p>Tap a toy to take it out and play!</p><div class='row' style='grid-template-columns:repeat(3,1fr);background:#e9d8c4;border:6px solid #b98a5d;border-radius:20px;padding:8px'>${inside}</div>`:`<p>The toy box is empty. Open presents to get toys!</p>`)+(S.out.length?`<div class='row'><button class='big keep' onclick='tidyStart()'>🧹 Clear the mess!</button></div>`:'')+`<div class='row'><button class='big sell' onclick='closeModal()'>Close</button></div>`);
+}
+function takeOut(i){
+  const t=S.toys.splice(i,1)[0];
+  S.out.push({t:t,x:12+Math.random()*76,y:42+Math.random()*50});
+  drawToys();say('The '+t[1]+' is out! Tap it to play! 🎉');toyBox();
+}
+function tidy(){
+  S.toys.push(...S.out.map(o=>o.t));S.out=[];S.coins++;drawToys();hud();closeModal();
+  say('All tidy! Good job! +1 coin 🪙');
+}
+function toyAct(i,e){
+  e.stopPropagation();
+  if(S.lock||S.phase==='night')return;
+  const o=S.out[i];if(!o)return;
+  if(S.tidy){sendBack(i);return}
+  go(o.x,Math.min(94,o.y+7),()=>toyChoice(i));
+}
+function playOut(i){
+  const o=S.out[i],el=$('#ot'+i);if(!o||!el)return;
+  const e=o.t[0];let line=PLAY[e]||'Wheee!';
+  S.pl2=(S.pl2||0)+1;if(S.pl2%5===0){S.coins++;hud();line+=' +1 coin 🪙'}
+  say(line);
+  if(['🚗','🚂','🚀','🐶','🤖','🪁'].includes(e)){
+    const ox=o.x,oy=o.y;
+    el.style.left=(15+Math.random()*70)+'%';el.style.top=(45+Math.random()*45)+'%';
+    setTimeout(()=>{el.style.left=ox+'%';el.style.top=oy+'%'},1300);
+  }else{el.classList.remove('tj');void el.offsetWidth;el.classList.add('tj')}
+}
+function tidyStart(){closeModal();S.tidy=true;drawToys();say('Look at the mess! Tap each toy to send it to the toy box! 🧹')}
+function toyChoice(i){
+  const o=S.out[i];if(!o)return;
+  modal(`<div class='toyb'>${o.t[0]}</div><h2>${o.t[1]}</h2><div class='row'><button class='big keep' onclick='closeModal();playOut(${i})'>🎮 Play</button>${S.carry?'':`<button class='big sell' onclick='pickUp(${i})'>🧺 Put it back</button>`}</div>`);
+}
+function pickUp(i){
+  const o=S.out[i];if(!o)return;
+  S.carry={toy:o.t,back:true};S.out.splice(i,1);drawToys();closeModal();showCarry();
+  say('Carry it to the toy box 🧺 to put it away!');
+}
+function sendBack(i){
+  const o=S.out[i],el=$('#ot'+i);if(!o||o.gone||!el)return;
+  o.gone=true;el.style.left='14%';el.style.top='82%';
+  setTimeout(()=>{
+    S.toys.push(o.t);
+    const left=S.out.filter(x=>!x.gone).length;
+    if(!left){S.out=[];S.tidy=false;S.coins+=2;hud();say('Spotless! You cleared the mess! +2 coins 🪙✨')}
+    else say(left+' more to go! 🧹');
+    drawToys();
+  },650);
+}
+function startTick(){clearInterval(tick);tick=setInterval(()=>{if(!["hunt","free"].includes(S.phase)||S.lock)return;S.need=Math.min(100,S.need+1.4);if(S.need>=70&&!S.warned){S.warned=true;say("I need to go to the toilet! 🚽")}hud()},1000)}
+function goFree(){closeModal();S.phase="free";startTick();say("Free play! Cook, take a shower, or play with your toys 🧸")}
+function night(){
+  $("#night").classList.add("on");S.lock=false;
+  setTimeout(()=>{
+    $("#night").classList.remove("on");
+    const sp=[...SPOTS].sort(()=>Math.random()-.5).slice(0,TOTAL),g=Math.floor(Math.random()*TOTAL);
+    S.pres=sp.map((s,i)=>({x:s[0],y:s[1],gold:i===g,done:false}));drawPres();S.phase="hunt";
+    startTick();
+    say("Good morning! Santa came! Go downstairs 🪜 to find the presents. One is extra sparkly ✨");
+  },3600);
+}
+function drawPres(){$("#pres").innerHTML=S.pres.map((p,i)=>p.done?"":`<div class="obj pres${p.gold?" gold":""}" style="left:${p.x}%;top:${p.y}%" onclick="openP(${i},event)">🎁</div>`).join("")}
+function drawOrn(){$("#orn").innerHTML=S.orn.map((c,i)=>`<i style="left:${ORN[i][0]}%;top:${ORN[i][1]}%;background:${c}"></i>`).join("")}
+
+function openP(i,e){
+  e.stopPropagation();const p=S.pres[i];if(S.lock||p.done||S.phase!=="hunt")return;
+  if(S.carry)return say("Your hands are full! Take your toy to the toy box 🧺 or to Pip 🧝");
+  if(S.need>=100)return say("Oh no! Toilet first! 🚽");
+  go(p.x,Math.min(92,p.y+7),()=>{S.taps=0;modal(`<button class="gb" id="gb" onclick="tapGift(${i})" aria-label="Open the present">🎁</button><p id="mt">Tap the present to open it!</p>`)});
+}
+function tapGift(i){
+  S.taps++;const g=$("#gb");
+  if(S.taps<3){g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake");$("#mt").textContent=S.taps===1?"Again! Pull the ribbon 🎀":"One more tap!";return}
+  const p=S.pres[i];p.done=true;
+  const pool=TOYS.filter(t=>!S.toys.includes(t)),t=p.gold?rnd(GOLD):rnd(pool.length?pool:TOYS);S.cur=t;drawPres();
+  modal(`<div class="toyb">${t[0]}</div><h2>${p.gold?"A golden present! ":""}A ${t[1]}!</h2><p>Worth ${t[2]} 🪙</p><div class="row"><button class="big keep" onclick="take()">Take it 🤗</button></div>`);
+}
+function take(){S.carry={toy:S.cur};showCarry();closeModal();say("Wow! Carry it to the toy box 🧺 to keep it, or to Pip 🧝 to sell or swap!")}
+
+function checkEnd(){if(S.done>=TOTAL&&S.phase==="hunt"){S.phase="end";clearInterval(tick);setTimeout(finale,900)}}
+function finale(){
+  modal(`<h1>Merry Christmas, ${S.name}!</h1><div style="font-size:4.5rem">${S.hero}🎅</div><p>Your toys:</p><div style="font-size:2.4rem">${S.toys.map(t=>t[0]).join(" ")||"—"}</div><p>🪙 ${S.coins} coins · 🎄 ${S.orn.length} ornaments</p><div class="row"><button class="big keep" onclick="goFree()">Keep playing at home 🏠</button><button class="big swap" onclick="init()">Play again 🎄</button></div>`);
+}
+init();
+</script>
+</body>
+</html>
